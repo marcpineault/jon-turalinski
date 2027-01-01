@@ -787,3 +787,8 @@ body.sheet{background:var(--tint);padding:1.25rem 1rem 2.25rem}
   .sheet-urgent-list a{min-height:auto;display:inline;margin-right:4pt}
   .sheet-foot{font-size:7.8pt;margin-top:6pt;padding-top:4pt;color:#434d66!important}
 }
+
+/* Real app screens on checkin.html */
+.shot-phone{width:min(300px,100%);height:auto;border:6px solid var(--ink);border-radius:30px;background:#f2f2f7}
+.shot-scroll{margin-top:1.75rem;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.shot-week{display:block;width:100%;min-width:640px;height:auto}
