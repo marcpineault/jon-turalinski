@@ -13,9 +13,9 @@ if($('#sw')){const L=[['a','You blew it. Everyone saw.','This is the athlete’s
   sw.onclick=()=>{i=(i+1)%L.length;draw()};draw()}
 // Contact note
 const f=$('.msg');
-if(f){const R={coaches:['coach',['support for my team','a session for our coaches','how to help a player']],parents:['parent',['support for my teen','what to say after games','a session for our team’s parents']],directors:['club director',['a one-season plan for our club','sessions for teams or coaches','questions from our board']],eft:['athlete',['one-to-one therapy','how EFT works','getting started']]};
+if(f){const R={coaches:['coach',['support for my team','a session for our coaches','how to help a player']],parents:['parent',['support for my teen','what to say after games','a session for our team’s parents']],directors:['club director',['a one-season plan for our club','sessions for teams or coaches','questions from our board']],athletes:['athlete',['something on my mind','how therapy works','how EFT works']]};
   const who=$('#who'),why=$('#why'),note=$('#note'),said=$('#said');
-  who.innerHTML=Object.entries(R).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');who.value=R[f.dataset.role]?f.dataset.role:'parents';
+  who.innerHTML=Object.entries(R).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');who.value=R[f.dataset.role]?f.dataset.role:f.dataset.role==='eft'?'athletes':'parents';
   let last='';const write=()=>{const r=R[who.value][0],next=`I’m ${r==='athlete'?'an':'a'} ${r}. I’d like to book the free 15-minute call to talk about ${why.value}.`;if(!last)note.value=`Hi Jon,\n\n${next}\n\nGood times to reach me: \n\nThanks,\n`;else if(note.value.includes(last))note.value=note.value.replace(last,()=>next);else return;last=next};
   const fill=()=>{why.innerHTML=R[who.value][1].map(x=>`<option>${x}</option>`).join('');write()};
   who.onchange=fill;why.onchange=write;fill();f.hidden=false;f.onsubmit=e=>e.preventDefault();
