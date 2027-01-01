@@ -2,13 +2,30 @@ document.documentElement.classList.add('js');
 const $ = q => document.querySelector(q);
 const $$ = q => [...document.querySelectorAll(q)];
 
-// Mobile menu closes when tapping an in-page link
-$$('.mob a').forEach(link => {
-  link.addEventListener('click', () => {
-    const mob = $('.mob');
-    if (mob) mob.open = false;
+// Mobile menu: close on link click, Escape, focus exit, or outside click
+const mob = $('.mob');
+if (mob) {
+  const summary = mob.querySelector('summary');
+  $$('.mob a').forEach(link => {
+    link.addEventListener('click', () => { mob.open = false; });
   });
-});
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mob.open) {
+      mob.open = false;
+      if (summary) summary.focus();
+    }
+  });
+  mob.addEventListener('focusout', e => {
+    if (mob.open && e.relatedTarget && !mob.contains(e.relatedTarget)) {
+      mob.open = false;
+    }
+  });
+  document.addEventListener('click', e => {
+    if (mob.open && !mob.contains(e.target)) {
+      mob.open = false;
+    }
+  });
+}
 
 // Interactive tabs (Athletes self-talk / Coaches athlete picker)
 const tabs = $('.pick .tabs');
@@ -58,47 +75,10 @@ if (sw) {
   draw();
 }
 
-// Directors: optional season budget estimator
-const range = $('#n');
-if (range) {
-  const countEl = $('#c');
-  const outEl = $('#o');
-  const briefEl = $('#brief');
-  const param = new URLSearchParams(location.search).get('n');
-  if (param) {
-    const parsed = parseInt(param, 10);
-    if (!Number.isNaN(parsed)) range.value = String(Math.min(60, Math.max(5, parsed)));
-  }
-  const update = () => {
-    const sessions = parseInt(range.value, 10) || 20;
-    const money = '$' + (sessions * 175).toLocaleString('en-CA');
-    if (countEl) countEl.textContent = String(sessions);
-    if (outEl) outEl.textContent = money;
-    range.setAttribute('aria-valuetext', `${sessions} sessions, ${money}`);
-    if (briefEl) briefEl.href = 'board-brief.html?n=' + sessions;
-  };
-  range.oninput = update;
-  update();
-}
-
-// Board brief: read ?n= query parameter
-const briefQty = $('#q');
-if (briefQty) {
-  const param = parseInt(new URLSearchParams(location.search).get('n'), 10);
-  const sessions = Number.isNaN(param) ? 20 : Math.min(60, Math.max(5, param));
-  const money = '$' + (sessions * 175).toLocaleString('en-CA');
-  briefQty.textContent = String(sessions);
-  const totalEl = $('#t');
-  const motionEl = $('#u');
-  if (totalEl) totalEl.textContent = money;
-  if (motionEl) motionEl.textContent = money;
-  const backLink = $('.sheet-bar a');
-  if (backLink) backLink.href = 'directors.html?n=' + sessions;
-}
-
-// Print button on printable sheets
+// Print button on printable sheets (hidden until JS loads)
 const printBtn = $('#print-btn');
 if (printBtn) {
+  printBtn.hidden = false;
   printBtn.onclick = () => window.print();
 }
 
@@ -106,49 +86,77 @@ if (printBtn) {
 const form = $('.msg');
 if (form) {
   const roles = {
-    parents: ['parent', ['support for my teen athlete', 'fees and insurance', 'a parent session for our club']],
-    athletes: ['athlete', ['something on my mind', 'how therapy works', 'the between-session check-in', 'how Emotion-Focused Therapy works']],
-    coaches: ['coach', ['a coach session for our club', 'supporting an athlete on my team', 'sharing Jon\u2019s contact card with families']],
-    directors: ['club director', ['a parent information session for our club', 'a coach session and family contact sheet', 'questions from our board']]
+    parents: ['parent', ['support for my teen', 'fees and insurance', 'a parent talk for our club']],
+    athletes: ['athlete', ['talking with Jon', 'how therapy works', 'how EFT works', 'the check-in tool']],
+    coaches: ['coach', ['a coach talk for our club', 'supporting an athlete', 'the coach card']],
+    directors: ['club director', ['a parent talk for our club', 'a coach talk for our club', 'questions from our board']]
   };
   const who = $('#who');
   const why = $('#why');
   const note = $('#note');
   const said = $('#said');
   const copyBtn = $('#copy');
+  const resetBtn = $('#reset-note');
   const goLink = $('#go');
+  const defaultStatus = 'Change anything you like. Nothing you type here is saved or sent.';
+  let custom = false;
+
   who.innerHTML = Object.entries(roles).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
   who.value = roles[form.dataset.role] ? form.dataset.role : 'parents';
-  let last = '';
-  const write = () => {
+
+  const template = () => {
     const label = roles[who.value][0];
-    const next = `I\u2019m ${label === 'athlete' ? 'an' : 'a'} ${label}. I\u2019d like to book the free 15-minute call to talk about ${why.value}.`;
-    if (!last) {
-      note.value = `Hi Jon,\n\n${next}\n\nGood times to reach me: \n\nThanks,\n`;
-    } else if (note.value.includes(last)) {
-      note.value = note.value.replace(last, () => next);
-    } else {
-      return;
-    }
-    last = next;
+    const line = `I\u2019m ${label === 'athlete' ? 'an' : 'a'} ${label}. I\u2019d like to request a free 15-minute call about ${why.value}.`;
+    return `Hi Jon,\n\n${line}\n\nGood times to reach me: \n\nThanks,\n`;
   };
-  const fill = (initial = false) => {
+
+  const applyTemplate = () => {
+    note.value = template();
+    custom = false;
+    if (resetBtn) resetBtn.hidden = true;
+    said.textContent = defaultStatus;
+  };
+
+  const fillTopics = (initial = false) => {
     why.innerHTML = roles[who.value][1].map(item => `<option>${item}</option>`).join('');
     if (initial && form.dataset.topic && roles[who.value][1].includes(form.dataset.topic)) {
       why.value = form.dataset.topic;
     }
-    write();
+    if (custom) {
+      said.textContent = 'Your custom note was kept. Choose Reset note to use the new selection.';
+    } else {
+      applyTemplate();
+    }
   };
-  who.onchange = () => fill(false);
-  why.onchange = write;
-  fill(true);
+
+  who.onchange = () => fillTopics(false);
+  why.onchange = () => {
+    if (custom) {
+      said.textContent = 'Your custom note was kept. Choose Reset note to use the new selection.';
+    } else {
+      applyTemplate();
+    }
+  };
+  note.addEventListener('input', () => {
+    custom = true;
+    if (resetBtn) resetBtn.hidden = false;
+    said.textContent = defaultStatus;
+  });
+  if (resetBtn) {
+    resetBtn.onclick = () => {
+      applyTemplate();
+      note.focus();
+    };
+  }
+
+  fillTopics(true);
   form.hidden = false;
   form.onsubmit = e => e.preventDefault();
   copyBtn.onclick = async () => {
     if (goLink) goLink.hidden = false;
     try {
       await navigator.clipboard.writeText(note.value);
-      said.textContent = 'Copied. Now open Jon\u2019s Psychology Today page and paste it in.';
+      said.textContent = 'Copied. Open Jon\u2019s Psychology Today page and paste it in.';
     } catch {
       note.focus();
       note.select();
