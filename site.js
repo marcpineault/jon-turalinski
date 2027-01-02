@@ -134,7 +134,7 @@
     function renderSandbox(shouldFocus) {
       if (!optsWrap || !titleEl || !eyebrowEl) return;
       if (stepIdx >= steps.length) {
-        if (progFill) progFill.style.width = "100%";
+        if (progFill) progFill.setAttribute("data-step", "done");
         eyebrowEl.textContent = "Preview complete";
         titleEl.textContent = "That’s the whole check-in.";
         if (liveEl) liveEl.textContent = "Preview complete. Nothing was saved or sent.";
@@ -150,7 +150,7 @@
         return;
       }
       var cur = steps[stepIdx];
-      if (progFill) progFill.style.width = Math.round(((stepIdx + 1) / steps.length) * 100) + "%";
+      if (progFill) progFill.setAttribute("data-step", String(stepIdx + 1));
       eyebrowEl.textContent = cur.eyebrow;
       titleEl.textContent = cur.q;
       if (liveEl && shouldFocus) liveEl.textContent = cur.eyebrow + ". " + cur.q;

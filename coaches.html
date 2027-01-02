@@ -8,6 +8,8 @@
         <meta name="description" content="For coaches: what to say inside the Rule of Two, duty to report, and a one-page hand-off card." />
         <meta property="og:title" content="For coaches | Jon Turalinski, RP" />
         <meta property="og:description" content="For coaches: what to say inside the Rule of Two, duty to report, and a one-page hand-off card." />
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'" />
+        <meta name="referrer" content="same-origin" />
         <meta property="og:image" content="https://marcpineault.github.io/jon-turalinski/share.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -21,7 +23,13 @@
         <nav class="site-nav" aria-label="Main">
           <div class="w">
             <a class="brand" href="./">
-              Jon Turalinski, RP
+              <svg class="brand-mark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false">
+    <rect class="bm-bg" width="64" height="64" rx="15"/>
+    <path class="bm-stroke" d="M19 36.5V33a13 13 0 0 1 26 0v3.5"/>
+    <line class="bm-stroke" x1="14.5" y1="45.5" x2="49.5" y2="45.5"/>
+    <circle class="bm-dot" cx="32" cy="33.5" r="3.8"/>
+  </svg>
+              <span>Jon Turalinski, RP</span>
             </a>
             <div class="links">
               <a href="athletes.html">Athletes</a><a href="parents.html">Parents</a><a href="coaches.html" aria-current="page">Coaches</a><a href="directors.html">Club directors</a><a href="checkin.html">Check-in</a><a href="about.html">About</a><a href="fees.html">Fees</a>
@@ -44,31 +52,39 @@
       <div class="hero">
         <div>
           <span class="eyebrow">For coaches</span>
-          <h1>You’re the coach. You don’t have to be the therapist too.</h1>
+          <h1>You’re the coach. You don’t have to be <em>the therapist too.</em></h1>
           <p class="lead">You do not have to diagnose or fix it. Notice what changed, follow the Rule of Two, and pass on a name.</p>
+          <div class="facts-strip">
+            <span>Follows the Rule of Two</span>
+            <span>One-page printable card</span>
+            <span>No diagnosing needed</span>
+          </div>
           <div class="actions">
             <a class="btn" href="coach-card.html">Open the one-page coach card</a>
             <a class="hero-link" href="https://www.psychologytoday.com/ca/therapists/jon-turalinski-london-on/870276">Request a free 15-minute call ›</a>
           </div>
         </div>
-        <div class="board-frame">
-    <svg viewBox="0 0 520 330" role="img" aria-label="A clean playboard diagram showing the coach making an open pass to Jon while the athlete keeps moving forward.">
+        <div class="board-frame" data-fig="FIG. 04 · THE HAND-OFF">
+    <svg viewBox="0 0 460 308" role="img" aria-label="A clean playboard diagram showing the coach making an open pass to Jon while the athlete keeps moving forward.">
       <g class="svg-grid">
-        <line x1="20" y1="82" x2="500" y2="82"/>
-        <line x1="20" y1="165" x2="500" y2="165"/>
-        <line x1="20" y1="248" x2="500" y2="248"/>
+        <line x1="20" y1="78" x2="440" y2="78"/>
+        <line x1="20" y1="156" x2="440" y2="156"/>
+        <line x1="20" y1="234" x2="440" y2="234"/>
+        <line x1="150" y1="20" x2="150" y2="288"/>
+        <line x1="310" y1="20" x2="310" y2="288"/>
       </g>
-      <circle class="svg-fill-blue" cx="92" cy="256" r="25"/>
-      <text class="svg-label" x="92" y="261" text-anchor="middle">You</text>
-      <circle class="svg-fill-teal" cx="426" cy="190" r="25"/>
-      <text class="svg-label" x="426" y="195" text-anchor="middle">Jon</text>
-      <path class="svg-blue" stroke-dasharray="8 10" d="M126 248 L388 198"/>
-      <path class="svg-blue" d="M366 190 L392 197 L372 215"/>
-      <text class="svg-hand-blue" x="252" y="258" text-anchor="middle">the assist</text>
-      <circle class="svg-fill-surface" cx="170" cy="140" r="25"/>
-      <text class="svg-label-muted" x="170" y="100" text-anchor="middle">your athlete</text>
-      <path class="svg-ink" d="M204 128 C264 92 346 94 446 64"/>
-      <path class="svg-ink" d="M422 56 L450 63 L430 82"/>
+      <circle class="svg-fill-blue" cx="76" cy="236" r="28"/>
+      <text class="svg-label" x="76" y="242" text-anchor="middle">You</text>
+      <circle class="svg-fill-teal" cx="382" cy="184" r="28"/>
+      <text class="svg-label" x="382" y="190" text-anchor="middle">Jon</text>
+      <path class="svg-blue" stroke-dasharray="7 8" d="M112 228 L342 190"/>
+      <path class="svg-blue" d="M322 182 L346 189 L327 206"/>
+      <rect class="svg-fill-surface" x="172" y="224" width="114" height="34" rx="17"/>
+      <text class="svg-hand-blue" x="229" y="247" text-anchor="middle">the assist</text>
+      <circle class="svg-fill-surface" cx="144" cy="126" r="28"/>
+      <text class="svg-label-muted" x="144" y="84" text-anchor="middle">your athlete</text>
+      <path class="svg-ink" d="M180 116 C244 86 322 86 410 56"/>
+      <path class="svg-ink" d="M388 49 L414 55 L396 74"/>
     </svg>
   </div>
       </div>
@@ -76,32 +92,41 @@
 
     <section class="tint">
       <div class="w">
+        <span class="eyebrow">Three lines to use</span>
         <h2>An athlete has gone quiet. What do you say?</h2>
         <p class="lede">Keep it short, open, and separate from playing-time talk.</p>
         <div class="say">
           <div>
+            <span class="say-step">01 · Notice &amp; ask</span>
             <span class="who">To the athlete (with another adult present)</span>
             <blockquote>“I’ve noticed you’ve seemed flat the last few practices. How are you doing?”</blockquote>
             <p>Say what you noticed, then listen.</p>
           </div>
           <div>
-            <span class="who">To offer a name</span>
+            <span class="say-step">02 · Offer a name</span>
+            <span class="who">Hand off without pressure</span>
             <blockquote>“If you ever want to talk to someone outside the team, I can give you a name. I won’t ask about it.”</blockquote>
             <p>Keep your promise not to ask.</p>
           </div>
           <div>
-            <span class="who">To the parent of a younger athlete</span>
+            <span class="say-step">03 · Loop in parents</span>
+            <span class="who">For a younger athlete</span>
             <blockquote>“I noticed they missed two practices and seemed quiet. I wanted you to know. If it would help to talk to someone, here is a name.”</blockquote>
             <p>Share the parent page or the one-page coach card.</p>
           </div>
         </div>
-        <div class="callout warn">
-          <h3>Rule of Two and duty to report</h3>
-          <p>Have another coach or screened adult present, and keep conversations open and observable (<a href="https://coach.ca/sport-safety/responsible-coaching-movement/rule-two" rel="noopener noreferrer">Coaching Association of Canada Rule of Two</a>). Avoid closed-door meetings and private one-to-one messages.</p>
-          <p>If you reasonably suspect a child under 16 needs protection, report directly to children’s aid right away. You may also report concerns about a 16- or 17-year-old (<a href="https://www.ontario.ca/laws/statute/17c14" rel="noopener noreferrer">Ontario Child, Youth and Family Services Act, section 125</a>).</p>
+        <div class="coach-rules">
+          <div class="rule-panel">
+            <h3>Rule of Two</h3>
+            <p>Have another coach or screened adult present, and keep conversations open and observable (<a href="https://coach.ca/sport-safety/responsible-coaching-movement/rule-two" rel="noopener noreferrer">Coaching Association of Canada Rule of Two</a>). Avoid closed-door meetings and private one-to-one messages.</p>
+          </div>
+          <div class="rule-panel is-urgent">
+            <h3>Duty to report</h3>
+            <p>If you reasonably suspect a child under 16 needs protection, report directly to children’s aid right away. You may also report concerns about a 16- or 17-year-old (<a href="https://www.ontario.ca/laws/statute/17c14" rel="noopener noreferrer">Ontario Child, Youth and Family Services Act, section 125</a>).</p>
+          </div>
         </div>
         <div class="link-row">
-          <a class="more" href="coach-card.html">Print or save the one-page coach card →</a>
+          <a class="more" href="coach-card.html">Print or save the one-page coach card ›</a>
         </div>
       </div>
     </section>
@@ -158,16 +183,17 @@
     <section>
       <div class="w">
         <h2>After you pass on a name</h2>
-        <div class="faq">
-          <div>
+        <div class="cards coach-after-grid">
+          <div class="card">
             <h3>Will Jon tell me if the athlete called?</h3>
             <p>No. Jon does not share therapy information with a coach or club without appropriate consent, except where the law permits or requires disclosure.</p>
           </div>
-          <div>
+          <div class="card stat-card">
+            <span class="stat-num">1 in 2</span>
             <h3>Why coaches matter</h3>
-            <p>In a 2025 Ontario online survey of 502 athletes, half said their coach is the adult they trust most outside their parents (<a href="https://safesport101.coachesontario.ca/wp-content/uploads/2025/11/CAO_2025_OntarioCoachingReport_RGB_LR.pdf" rel="noopener noreferrer">Coaches Association of Ontario, 2025</a>).</p>
+            <p>In a 2025 online survey of 502 Ontario athletes aged 6 to 24, 1 in 2 said their coach is the adult they trust most outside their parents or guardians (<a href="https://safesport101.coachesontario.ca/wp-content/uploads/2025/11/CAO_2025_OntarioCoachingReport_RGB_LR.pdf" rel="noopener noreferrer">Coaches Association of Ontario, 2025</a>).</p>
           </div>
-          <div>
+          <div class="card">
             <h3>Free training for coaches</h3>
             <p>The national <a href="https://coach.ca/mental-health-hub/resources/mental-health-sport" rel="noopener noreferrer">Mental Health in Sport module</a> is free, takes 45 to 60 minutes, and covers spotting signs and referring.</p>
           </div>
@@ -183,13 +209,13 @@
         <div class="actions">
           <a class="btn" href="https://www.psychologytoday.com/ca/therapists/jon-turalinski-london-on/870276" rel="noopener noreferrer">Request a free 15-minute call</a>
         </div>
-        <p class="how">Replies in 1 to 2 business days. Leave out private health details until we speak.</p>
+        <p class="how">Leave out private health details until we speak.</p>
       </div>
       <div class="end-card">
         <h3>What the free 15-minute call covers</h3>
         <ul>
           <li>What is going on and what support you are looking for</li>
-          <li>How sessions work, fees ($175, HST-exempt), and insurance receipts</li>
+          <li>How sessions work, fees ($175, HST-exempt), and payment or insurance questions</li>
           <li>Privacy rules for teens, parents, coaches, and clubs</li>
           <li>Whether Jon feels like the right fit, with no obligation to book</li>
         </ul>
@@ -211,6 +237,7 @@
               <a href="about.html">About</a>
               <a href="coach-card.html">Coach card</a>
               <a href="board-brief.html">Board brief</a>
+              <a href="family-sheet.html">Family sheet</a>
               <a href="privacy.html">Privacy</a>
               <a href="https://checkin-production-fc2646a6.up.railway.app/login">Sign in</a>
             </div>

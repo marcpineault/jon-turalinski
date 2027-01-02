@@ -8,6 +8,8 @@
         <meta name="description" content="Optional 20-second daily check-in between therapy sessions covering Sleep, Fuel, Body, Stress, and one personal goal." />
         <meta property="og:title" content="Between-session check-in (preview) | Jon Turalinski, RP" />
         <meta property="og:description" content="Optional 20-second daily check-in between therapy sessions covering Sleep, Fuel, Body, Stress, and one personal goal." />
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'" />
+        <meta name="referrer" content="same-origin" />
         <meta property="og:image" content="https://marcpineault.github.io/jon-turalinski/share.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -21,7 +23,13 @@
         <nav class="site-nav" aria-label="Main">
           <div class="w">
             <a class="brand" href="./">
-              Jon Turalinski, RP
+              <svg class="brand-mark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false">
+    <rect class="bm-bg" width="64" height="64" rx="15"/>
+    <path class="bm-stroke" d="M19 36.5V33a13 13 0 0 1 26 0v3.5"/>
+    <line class="bm-stroke" x1="14.5" y1="45.5" x2="49.5" y2="45.5"/>
+    <circle class="bm-dot" cx="32" cy="33.5" r="3.8"/>
+  </svg>
+              <span>Jon Turalinski, RP</span>
             </a>
             <div class="links">
               <a href="athletes.html">Athletes</a><a href="parents.html">Parents</a><a href="coaches.html">Coaches</a><a href="directors.html">Club directors</a><a href="checkin.html" aria-current="page">Check-in</a><a href="about.html">About</a><a href="fees.html">Fees</a>
@@ -56,7 +64,7 @@
         <div>
           <div class="sandbox-phone" data-checkin-sandbox>
             <div class="sandbox-notch" aria-hidden="true"></div>
-            <div class="sandbox-prog"><div class="sandbox-prog-fill" data-sb-prog></div></div>
+            <div class="sandbox-prog"><div class="sandbox-prog-fill" data-sb-prog data-step="1"></div></div>
             <p class="sandbox-kicker" data-sb-eyebrow>Sleep · 1 of 3</p>
             <p class="sandbox-step-title" data-sb-title>How rested do you feel?</p>
             <div class="sandbox-options" data-sb-opts>
@@ -102,10 +110,10 @@
     <section class="tint">
       <div class="w">
         <h2>What Jon sees before you meet</h2>
-        <p class="lede">Your week appears in plain words with a simple trend line, so you spend less session time catching up and more time on what matters. (Sample data shown.)</p>
+        <p class="lede">Your week appears in plain words with a simple trend line, so you and Jon can start from how your week really went. (Sample data shown.)</p>
         <figure class="shot-frame">
           <img src="checkin-week.png" alt="Sample seven-day athlete check-in summary showing sleep, neutral fuel words, body, stress, and personal goal." loading="lazy" />
-          <figcaption>Made-up sample athlete shown. Fuel is always words only — never graded, never shaded, never calories or weight.</figcaption>
+          <figcaption>Made-up sample athlete shown. Fuel is always words only, never graded, never shaded, and never calories or weight.</figcaption>
         </figure>
       </div>
     </section>
@@ -123,8 +131,8 @@
             <p>Never use the check&#8209;in for urgent help. In immediate danger, call <a href="tel:911">9-1-1</a>. For suicide crisis support, call <a href="tel:988">9-8-8</a> or text <a href="sms:988">9-8-8</a>.</p>
           </div>
           <div>
-            <h3>Optional, no clearance</h3>
-            <p>You can use it, pause it, or stop and still see Jon. It never decides return to play. <a href="privacy.html">Read the privacy page</a>.</p>
+            <h3>Optional, and not about playing time</h3>
+            <p>You can use it, pause it, or stop and still see Jon. It never decides whether you play or return to play. <a href="privacy.html">Read the privacy page</a>.</p>
           </div>
         </div>
       </div>
@@ -138,13 +146,13 @@
         <div class="actions">
           <a class="btn" href="https://www.psychologytoday.com/ca/therapists/jon-turalinski-london-on/870276" rel="noopener noreferrer">Request a free 15-minute call</a>
         </div>
-        <p class="how">Replies in 1 to 2 business days. Leave out private health details until we speak.</p>
+        <p class="how">Leave out private health details until we speak.</p>
       </div>
       <div class="end-card">
         <h3>What the free 15-minute call covers</h3>
         <ul>
           <li>What is going on and what support you are looking for</li>
-          <li>How sessions work, fees ($175, HST-exempt), and insurance receipts</li>
+          <li>How sessions work, fees ($175, HST-exempt), and payment or insurance questions</li>
           <li>Privacy rules for teens, parents, coaches, and clubs</li>
           <li>Whether Jon feels like the right fit, with no obligation to book</li>
         </ul>
@@ -166,6 +174,7 @@
               <a href="about.html">About</a>
               <a href="coach-card.html">Coach card</a>
               <a href="board-brief.html">Board brief</a>
+              <a href="family-sheet.html">Family sheet</a>
               <a href="privacy.html">Privacy</a>
               <a href="https://checkin-production-fc2646a6.up.railway.app/login">Sign in</a>
             </div>
