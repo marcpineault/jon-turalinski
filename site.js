@@ -1,166 +1,236 @@
-document.documentElement.classList.add('js');
-const $ = q => document.querySelector(q);
-const $$ = q => [...document.querySelectorAll(q)];
+// Progressive enhancement for Jon Turalinski's public practice website.
+// Zero external dependencies; everything works cleanly with JavaScript disabled.
 
-// Mobile menu: close on link click, Escape, focus exit, or outside click
-const mob = $('.mob');
-if (mob) {
-  const summary = mob.querySelector('summary');
-  $$('.mob a').forEach(link => {
-    link.addEventListener('click', () => { mob.open = false; });
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && mob.open) {
-      mob.open = false;
-      if (summary) summary.focus();
-    }
-  });
-  mob.addEventListener('focusout', e => {
-    if (mob.open && e.relatedTarget && !mob.contains(e.relatedTarget)) {
-      mob.open = false;
-    }
-  });
-  document.addEventListener('click', e => {
-    if (mob.open && !mob.contains(e.target)) {
-      mob.open = false;
-    }
-  });
-}
+(function () {
+  document.documentElement.classList.add("js");
 
-// Interactive tabs (Athletes self-talk / Coaches athlete picker)
-const tabs = $('.pick .tabs');
-if (tabs) {
-  const buttons = $$('.pick button');
-  const answers = $$('.ans');
-  tabs.hidden = false;
-  const show = idx => {
-    buttons.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === idx)));
-    answers.forEach((ans, i) => { ans.hidden = i !== idx; });
-  };
-  buttons.forEach((btn, i) => { btn.onclick = () => show(i); });
-  show(0);
-}
-
-// EFT: switch chairs example
-const sw = $('#sw');
-if (sw) {
-  const lines = [
-    ['a', 'You blew it. Everyone saw.', 'This is the athlete\u2019s own inner voice, not another person. It is often harsher than we would be with anyone else.'],
-    ['b', 'I know. I feel sick about it.', 'Now from the other chair: what is it like to hear that?'],
-    ['a', 'I\u2019m scared we\u2019ll mess up again. So I keep on you.', 'Back again. Sometimes there is worry under the criticism.'],
-    ['b', 'I get that you\u2019re scared. But I tighten up when you talk to me like that.', 'The athlete starts to answer back.'],
-    ['b', 'I need you on my side.', 'And says what is needed. Real sessions take more time, and go their own way.']
-  ];
-  let idx = 0;
-  const chairA = $('.chair.a');
-  const chairB = $('.chair.b');
-  const cue = $('#cue');
-  const ctl = $('.ctl');
-  if (ctl) ctl.hidden = false;
-  const draw = () => {
-    const [who, text, note] = lines[idx];
-    const on = who === 'a' ? chairA : chairB;
-    const off = who === 'a' ? chairB : chairA;
-    if (idx === 0) chairB.querySelector('p').textContent = '\u2026';
-    on.querySelector('p').textContent = text;
-    on.classList.add('on');
-    off.classList.remove('on');
-    cue.innerHTML = `<span class="vh">${who === 'a' ? 'The critic' : 'The athlete'} says: ${text}</span> ${note}`;
-    sw.textContent = idx === lines.length - 1 ? 'Start again' : lines[idx + 1][0] === who ? 'Keep going' : 'Switch chairs';
-  };
-  sw.onclick = () => {
-    idx = (idx + 1) % lines.length;
-    draw();
-  };
-  draw();
-}
-
-// Print button on printable sheets (hidden until JS loads)
-const printBtn = $('#print-btn');
-if (printBtn) {
-  printBtn.hidden = false;
-  printBtn.onclick = () => window.print();
-}
-
-// Contact note helper (runs locally in browser, nothing saved or sent)
-const form = $('.msg');
-if (form) {
-  const roles = {
-    parents: ['parent', ['support for my teen', 'fees and insurance', 'a parent talk for our club']],
-    athletes: ['athlete', ['talking with Jon', 'how therapy works', 'how EFT works', 'the check-in tool']],
-    coaches: ['coach', ['a coach talk for our club', 'supporting an athlete', 'the coach card']],
-    directors: ['club director', ['a parent talk for our club', 'a coach talk for our club', 'questions from our board']]
-  };
-  const who = $('#who');
-  const why = $('#why');
-  const note = $('#note');
-  const said = $('#said');
-  const copyBtn = $('#copy');
-  const resetBtn = $('#reset-note');
-  const goLink = $('#go');
-  const defaultStatus = 'Change anything you like. Nothing you type here is saved or sent.';
-  let custom = false;
-
-  who.innerHTML = Object.entries(roles).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
-  who.value = roles[form.dataset.role] ? form.dataset.role : 'parents';
-
-  const template = () => {
-    const label = roles[who.value][0];
-    const line = `I\u2019m ${label === 'athlete' ? 'an' : 'a'} ${label}. I\u2019d like to request a free 15-minute call about ${why.value}.`;
-    return `Hi Jon,\n\n${line}\n\nGood times to reach me: \n\nThanks,\n`;
-  };
-
-  const applyTemplate = () => {
-    note.value = template();
-    custom = false;
-    if (resetBtn) resetBtn.hidden = true;
-    said.textContent = defaultStatus;
-  };
-
-  const fillTopics = (initial = false) => {
-    why.innerHTML = roles[who.value][1].map(item => `<option>${item}</option>`).join('');
-    if (initial && form.dataset.topic && roles[who.value][1].includes(form.dataset.topic)) {
-      why.value = form.dataset.topic;
-    }
-    if (custom) {
-      said.textContent = 'Your custom note was kept. Choose Reset note to use the new selection.';
-    } else {
-      applyTemplate();
-    }
-  };
-
-  who.onchange = () => fillTopics(false);
-  why.onchange = () => {
-    if (custom) {
-      said.textContent = 'Your custom note was kept. Choose Reset note to use the new selection.';
-    } else {
-      applyTemplate();
-    }
-  };
-  note.addEventListener('input', () => {
-    custom = true;
-    if (resetBtn) resetBtn.hidden = false;
-    said.textContent = defaultStatus;
-  });
-  if (resetBtn) {
-    resetBtn.onclick = () => {
-      applyTemplate();
-      note.focus();
-    };
+  // 1. Mobile navigation drawer: close on link click, Escape, focus exit, or outside click
+  var mob = document.querySelector(".mob");
+  if (mob) {
+    var summary = mob.querySelector("summary");
+    mob.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mob.open = false;
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mob.open) {
+        mob.open = false;
+        if (summary) summary.focus();
+      }
+    });
+    mob.addEventListener("focusout", function (e) {
+      if (mob.open && e.relatedTarget && !mob.contains(e.relatedTarget)) {
+        mob.open = false;
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (mob.open && !mob.contains(e.target)) {
+        mob.open = false;
+      }
+    });
   }
 
-  fillTopics(true);
-  form.hidden = false;
-  form.onsubmit = e => e.preventDefault();
-  copyBtn.onclick = async () => {
-    if (goLink) goLink.hidden = false;
-    try {
-      await navigator.clipboard.writeText(note.value);
-      said.textContent = 'Copied. Open Jon\u2019s Psychology Today page and paste it in.';
-    } catch {
-      note.focus();
-      note.select();
-      said.textContent = 'Your note is selected. Copy it, then paste it on Jon\u2019s page.';
+  // 2. Interactive tabs (Athletes self-talk / Coaches athlete picker)
+  var tabs = document.querySelector(".pick .tabs");
+  if (tabs) {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".pick button"));
+    var answers = Array.prototype.slice.call(document.querySelectorAll(".ans"));
+    tabs.hidden = false;
+    function show(idx) {
+      buttons.forEach(function (btn, i) {
+        btn.setAttribute("aria-pressed", String(i === idx));
+      });
+      answers.forEach(function (ans, i) {
+        ans.hidden = i !== idx;
+      });
     }
-  };
-}
+    buttons.forEach(function (btn, i) {
+      btn.addEventListener("click", function () {
+        show(i);
+      });
+    });
+    show(0);
+  }
+
+  // 3. EFT: two-chair interactive walkthrough
+  var sw = document.getElementById("sw");
+  if (sw) {
+    var lines = [
+      ["a", "You blew it. Everyone saw.", "This is the athlete\u2019s own inner voice, not another person. It is often harsher than we would be with anyone else."],
+      ["b", "I know. I feel sick about it.", "Now from the other chair: what is it like to hear that?"],
+      ["a", "I\u2019m scared we\u2019ll mess up again. So I keep on you.", "Back again. Sometimes there is worry under the criticism."],
+      ["b", "I get that you\u2019re scared. But I tighten up when you talk to me like that.", "The athlete starts to answer back."],
+      ["b", "I need you on my side.", "And says what is needed. Real sessions take more time, and go their own way."],
+    ];
+    var idx = 0;
+    var chairA = document.querySelector(".chair.a");
+    var chairB = document.querySelector(".chair.b");
+    var cue = document.getElementById("cue");
+    var ctl = document.querySelector(".ctl");
+    if (ctl) ctl.hidden = false;
+    function drawChair() {
+      var item = lines[idx];
+      var who = item[0];
+      var text = item[1];
+      var note = item[2];
+      var on = who === "a" ? chairA : chairB;
+      var off = who === "a" ? chairB : chairA;
+      if (idx === 0 && chairB) chairB.querySelector("p").textContent = "\u2026";
+      if (on) {
+        on.querySelector("p").textContent = text;
+        on.classList.add("on");
+      }
+      if (off) off.classList.remove("on");
+      if (cue) {
+        cue.textContent = (who === "a" ? "The critic: " : "The athlete: ") + note;
+      }
+      sw.textContent =
+        idx === lines.length - 1
+          ? "Start again"
+          : lines[idx + 1][0] === who
+            ? "Keep going"
+            : "Switch chairs";
+    }
+    sw.addEventListener("click", function () {
+      idx = (idx + 1) % lines.length;
+      drawChair();
+    });
+    drawChair();
+  }
+
+  // 4. Interactive 3-tap Check-in preview on /check-in (local only, saves nothing)
+  var sandbox = document.querySelector("[data-checkin-sandbox]");
+  if (sandbox) {
+    var steps = [
+      {
+        eyebrow: "Sleep · 1 of 3",
+        q: "How rested do you feel?",
+        opts: ["Well rested", "Rested", "Okay", "Tired", "Exhausted"],
+      },
+      {
+        eyebrow: "Stress · 2 of 3",
+        q: "How stressed do you feel?",
+        opts: ["Calm", "Mostly calm", "In between", "Stressed", "Very stressed"],
+      },
+      {
+        eyebrow: "My goal · 3 of 3",
+        q: "Ten minutes of breathing before bed",
+        opts: ["Done", "Partly", "Didn't do it"],
+      },
+    ];
+    var stepIdx = 0;
+    var picked = [];
+    var progFill = sandbox.querySelector("[data-sb-prog]");
+    var eyebrowEl = sandbox.querySelector("[data-sb-eyebrow]");
+    var titleEl = sandbox.querySelector("[data-sb-title]");
+    var optsWrap = sandbox.querySelector("[data-sb-opts]");
+    var resetBtn = sandbox.querySelector("[data-sb-reset]");
+    var liveEl = sandbox.querySelector("[data-sb-live]");
+    var capEl = document.querySelector("[data-sb-caption]");
+    if (capEl) capEl.textContent = "Interactive preview. Tap any option; nothing is saved or sent.";
+    if (titleEl) titleEl.setAttribute("tabindex", "-1");
+
+    function renderSandbox(shouldFocus) {
+      if (!optsWrap || !titleEl || !eyebrowEl) return;
+      if (stepIdx >= steps.length) {
+        if (progFill) progFill.style.width = "100%";
+        eyebrowEl.textContent = "Preview complete";
+        titleEl.textContent = "That’s the whole check-in.";
+        if (liveEl) liveEl.textContent = "Preview complete. Nothing was saved or sent.";
+        optsWrap.innerHTML = "";
+        picked.forEach(function (entry) {
+          var row = document.createElement("div");
+          row.className = "sandbox-opt is-picked";
+          row.textContent = entry.label + ": " + entry.val;
+          optsWrap.appendChild(row);
+        });
+        if (resetBtn) resetBtn.hidden = false;
+        if (shouldFocus) titleEl.focus({ preventScroll: true });
+        return;
+      }
+      var cur = steps[stepIdx];
+      if (progFill) progFill.style.width = Math.round(((stepIdx + 1) / steps.length) * 100) + "%";
+      eyebrowEl.textContent = cur.eyebrow;
+      titleEl.textContent = cur.q;
+      if (liveEl && shouldFocus) liveEl.textContent = cur.eyebrow + ". " + cur.q;
+      optsWrap.innerHTML = "";
+      cur.opts.forEach(function (label) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "sandbox-opt";
+        b.textContent = label;
+        b.addEventListener("click", function () {
+          picked.push({ label: cur.eyebrow.split(" · ")[0], val: label });
+          stepIdx++;
+          renderSandbox(true);
+        });
+        optsWrap.appendChild(b);
+      });
+      if (resetBtn) resetBtn.hidden = stepIdx === 0;
+      if (shouldFocus) titleEl.focus({ preventScroll: true });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        stepIdx = 0;
+        picked = [];
+        renderSandbox(true);
+      });
+    }
+    renderSandbox(false);
+  }
+
+  // 5. Dynamic topic list on /book when role changes
+  var bookRole = document.getElementById("book-role");
+  var bookTopic = document.getElementById("book-topic");
+  if (bookRole && bookTopic) {
+    var topicMap = {
+      parent: [
+        "Support for my teen athlete",
+        "Fees and insurance coverage",
+        "Parent talk for our club",
+        "General question",
+      ],
+      athlete: [
+        "Talking with Jon (1-to-1)",
+        "How therapy and EFT work",
+        "The daily check-in app",
+        "Privacy and consent",
+      ],
+      coach: [
+        "Coach education session for our club",
+        "Supporting an athlete safely",
+        "One-page coach card",
+      ],
+      club_director: [
+        "Parent information session for our club",
+        "Coach session for our club",
+        "Questions from our board",
+      ],
+    };
+    function syncBookTopics() {
+      var list = topicMap[bookRole.value] || topicMap.parent;
+      var cur = bookTopic.value;
+      bookTopic.innerHTML = "";
+      list.forEach(function (t) {
+        var opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = t;
+        if (t === cur) opt.selected = true;
+        bookTopic.appendChild(opt);
+      });
+    }
+    bookRole.addEventListener("change", syncBookTopics);
+    syncBookTopics();
+  }
+
+  // 6. Print button on printable sheets
+  var printBtn = document.getElementById("print-btn");
+  if (printBtn) {
+    printBtn.hidden = false;
+    printBtn.addEventListener("click", function () {
+      window.print();
+    });
+  }
+})();
