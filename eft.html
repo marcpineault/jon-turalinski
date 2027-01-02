@@ -3,6 +3,8 @@
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="theme-color" content="#111a2e" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0c1220" media="(prefers-color-scheme: dark)" />
         <meta name="robots" content="noindex" />
         <title>What is Emotion-Focused Therapy? | Jon Turalinski, RP</title>
         <meta name="description" content="Emotion-Focused Therapy (EFT) explained in plain words, and what it can look like in a session." />
@@ -23,11 +25,10 @@
         <nav class="site-nav" aria-label="Main">
           <div class="w">
             <a class="brand" href="./">
-              <svg class="brand-mark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false">
-    <rect class="bm-bg" width="64" height="64" rx="15"/>
-    <path class="bm-stroke" d="M19 36.5V33a13 13 0 0 1 26 0v3.5"/>
-    <line class="bm-stroke" x1="14.5" y1="45.5" x2="49.5" y2="45.5"/>
-    <circle class="bm-dot" cx="32" cy="33.5" r="3.8"/>
+              <svg class="brand-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false">
+    <rect class="bm-bg" width="64" height="64" rx="14"/>
+    <path class="bm-spiral" d="M14 40C6 20 24 8 38 14s14 24 0 29-24-8-15-17 19 0 13 7"/>
+    <path class="bm-next" d="M38 43c6 7 12 6 17 2"/>
   </svg>
               <span>Jon Turalinski, RP</span>
             </a>
@@ -52,24 +53,18 @@
       <div class="hero">
         <div>
           <span class="eyebrow">Approach</span>
-          <h1>Knowing better doesn’t always <em>feel better.</em></h1>
+          <h1>Knowing better doesn’t always feel better.</h1>
           <p class="lead">You can know it was one mistake and still feel awful. Emotion-Focused Therapy, or EFT, pays close attention to what you feel and what those feelings may be telling you.</p>
           <a class="btn" href="https://www.psychologytoday.com/ca/therapists/jon-turalinski-london-on/870276">Request a free 15-minute call</a>
         </div>
-        <div class="board-frame" data-fig="FIG. 06 · TWO-CHAIR WORK">
-    <svg viewBox="0 0 460 300" role="img" aria-label="Two chairs facing each other representing the harsh inner critic and the athlete responding back.">
-      <rect class="svg-fill-red" x="24" y="26" width="188" height="82" rx="20"/>
-      <text class="svg-label-muted" x="118" y="54" text-anchor="middle">The critic</text>
-      <text class="svg-hand-red" x="118" y="84" text-anchor="middle">“You blew it.”</text>
-      <rect class="svg-fill-blue" x="248" y="46" width="188" height="82" rx="20"/>
-      <text class="svg-label-muted" x="342" y="74" text-anchor="middle">The athlete</text>
-      <text class="svg-hand-blue" x="342" y="104" text-anchor="middle">“I was trying.”</text>
-      <path class="svg-red" d="M84 156 L84 258 M84 214 L152 214 Q162 214 162 224 L162 258 M84 156 Q84 146 94 146"/>
-      <path class="svg-blue" d="M376 168 L376 258 M376 218 L308 218 Q298 218 298 228 L298 258 M376 168 Q376 158 366 158"/>
-      <line class="svg-grid" x1="48" y1="258" x2="412" y2="258"/>
-      <path class="svg-grid" stroke-dasharray="5 6" d="M180 232 H280"/>
-    </svg>
-  </div>
+        <svg class="playboard" viewBox="0 0 560 460" role="img" aria-label="Two empty chairs facing each other. One says: you blew it. The other says: I was trying.">
+    <path class="r" d="M90 230V410M90 330H186V410"/>
+    <path class="bl" d="M470 230V410M470 330H374V410"/>
+    <text class="tr" x="40" y="120">“You blew it.”</text>
+    <text class="tb" x="330" y="176">“I was trying.”</text>
+    <path class="r sw-5" d="M110 140l10 40"/>
+    <path class="bl sw-5" d="M440 194l-6 26"/>
+  </svg>
       </div>
     </header>
 
@@ -120,7 +115,9 @@
         <h2>Jon’s training</h2>
         <div>
           <p class="big">Level 2 training in Emotion-Focused Therapy, plus training in EMDR, DBT and motivational interviewing.</p>
-          <p><a href="about.html">Read full credentials and registration details →</a></p>
+          <div class="link-row">
+            <a class="more" href="about.html">Read full credentials and registration details</a>
+          </div>
         </div>
       </div>
     </section>
